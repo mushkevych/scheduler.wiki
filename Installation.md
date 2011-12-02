@@ -3,7 +3,7 @@ Scheduler is written in Python and uses virtual environment for deploying its en
 To install Scheduler:
 
 1. Install MongoDB, where Scheduler holds of the system-level information
-Refer to (this page)[http://www.mongodb.org/display/DOCS/Quickstart+Unix]
+Refer to [this page](http://www.mongodb.org/display/DOCS/Quickstart+Unix)
 
 1. Checkout project from git to <directory>
 
