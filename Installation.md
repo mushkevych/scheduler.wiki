@@ -1,9 +1,28 @@
 Scheduler is written in Python and uses virtual environment for deploying its environment.
 
 To install Scheduler:
+
 1. Install MongoDB, where Scheduler holds of the system-level information
 Refer to (this page)[http://www.mongodb.org/display/DOCS/Quickstart+Unix]
+
 1. Checkout project from git to <directory>
+
 1. Go to <directory> and invoke installation:
 `python launch.py -i`
-1. Verify installation, by running 
+
+1. Verify installation, by running:
+`python launch.py -t`
+
+1. Setup MongoDB schema and initial system properties:
+    cd db
+    sh setup.sh 
+    cd ..
+
+1. Create log folder:
+    sudo mkdir /var/log/synergy-data
+    sudo chmod 777 /var/log/synergy-data
+
+1. Start the whole system:
+`python launch.py -r`
+
+1. Monitor the logs in /var/log/synergy-data for errors and navigate to: localhost:5000 for Scheduler MX page
