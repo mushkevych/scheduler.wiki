@@ -26,3 +26,6 @@ Refer to [this page](http://www.mongodb.org/display/DOCS/Quickstart+Unix)
 `python launch.py -r`
 
 1. Monitor the logs in /var/log/synergy-data for errors and navigate to: localhost:5000 for Scheduler MX page
+
+1. You can kill all of the spawn processes by:
+`ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`
