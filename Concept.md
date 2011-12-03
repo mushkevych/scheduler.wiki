@@ -33,19 +33,19 @@ Tree presented above, presents a **vertical**. Term **vertical** underlines down
 
 ### Processes & Timperiods
 Each level in the tree is suppose to be managed by a separate process/aggregator. 
-For example: site hourly period statistics by "site_hourly_aggregator", site daily period statistics - by "site_daily_aggregator", etc.
+For example: <site> **hourly period** statistics by "site_hourly_aggregator", <site> **daily period** statistics - by "site_daily_aggregator", etc.
 
 ### Dependencies between verticals 
 It is common that verticals have dependencies. 
-For example: to calculate Revenue Per Click, we need to have two numbers available: number of clicks from site vertical and revenue from financial vertical.
+For example: to calculate Revenue Per Click, we need two numbers: number of clicks from <site vertical> and revenue from <financial vertical>.
 Only by having them both in place we can compute Revenue Per Click. 
 
-Dependency is registered in Scheduler and are timeperiod qualifier dependent.
-So, daily timperiods from site vertical can be dependent on daily timeperiods from financial vertical. But apparently hourly timeperiods of traffic statistics can not block daily timeperiods from other vertical.
+Dependency is registered in Scheduler and are timeperiod qualifier-dependent.
+So, daily timeperiods from <site vertical> can be dependent on daily timeperiods from <financial vertical>. But apparently **hourly** timeperiods of traffic statistics can not block **daily** timeperiods from other vertical.
 
 Dependencies can be either:
 
-* **blocking** when any processing of dependent timperiods is blocked until blocking timeperiods are processed.
-Separate use-case is when one of blocking timeperiod is in STATE_SKIPPED. In this case, dependent timeperiod is also moved to STATE_SKIPPED
+* **blocking** when any processing of dependent timeperiods is blocked until blocking timeperiods are processed.
+Interesting use-case is when one of blocking timeperiods is in STATE_SKIPPED. In this case, dependent timeperiod is also moved to STATE_SKIPPED
 * **regular** dependency allows processing of the dependent timeperiod, however finalization of the dependent timeperiod is not allowed unless blocking timeperiod is in STATE_PROCESSED
 
