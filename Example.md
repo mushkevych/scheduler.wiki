@@ -9,6 +9,7 @@ We will use next components:
 * Scheduler: responsible for triggering data processing and updating time-period
 
 Scheduler starts with building timetable for every vertical. Instructions are stored in scheduler_configuration_collection in MongoDB. It is populated as following:
+
     db.createCollection('scheduler_configuration_collection');
     db.scheduler_configuration_collection.ensureIndex( {entry_name : 1}, {unique: true} );
 
@@ -24,3 +25,5 @@ Scheduler starts with building timetable for every vertical. Instructions are st
 
     db.scheduler_configuration_collection.insert({'entry_name': 'alert_daily_worker', 'interval_seconds': 10800, 'type': 'type_alert', 'process_name': 'AlertDailyWorker'});
     db.scheduler_configuration_collection.insert({'entry_name': 'garbage_collector', 'interval_seconds': 60, 'type': 'type_garbage_collector', 'process_name': 'GarbageCollectorWorker'});
+
+
