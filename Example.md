@@ -27,3 +27,6 @@ Scheduler starts with building timetable for every vertical. Instructions are st
     db.scheduler_configuration_collection.insert({'entry_name': 'garbage_collector', 'interval_seconds': 60, 'type': 'type_garbage_collector', 'process_name': 'GarbageCollectorWorker'});
 
 
+For every record in the DB, Scheduler starts a thread that wakes up every **interval_seconds**, checks if there are results from the sleep time, updates timeperiod, and fires an event for given process/aggregator. This quantum of time is also called "tick".
+
+During lifetime of timeperiod processing Scheduler may issue thousands of the units_of_work. For example if we want to update yearly statistics 3 times per day (every 8 hours) then 1095 units of work will be issued for every yearly timperiod (365 days * 3 times)
