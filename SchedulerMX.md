@@ -14,9 +14,20 @@ Additional features:
 * Request timeperiod to be reprocessed 
 
 Screenshots:
-![Scheduler state snapshot](https://github.com/mushkevych/wiki_media/blob/master/scheduler-1.png)
-![Business view: traffic timeperiods](https://github.com/mushkevych/wiki_media/blob/master/scheduler-2.png)
-![Business view: financial timeperiods](https://github.com/mushkevych/wiki_media/blob/master/scheduler-3.png)
-![Log Viewer](https://github.com/mushkevych/wiki_media/blob/master/scheduler-4.png)
-![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/blob/master/scheduler-5.png)
-![Timeperiods filter](https://github.com/mushkevych/wiki_media/blob/master/scheduler-6.png)
+Scheduler state snapshot
+![Scheduler state snapshot](https://github.com/mushkevych/wiki_media/raw/master/scheduler-1.png)
+
+Business view: traffic timeperiods
+![Business view: traffic timeperiods](https://github.com/mushkevych/wiki_media/raw/master/scheduler-2.png)
+
+Business view: financial timeperiods
+![Business view: financial timeperiods](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3.png)
+
+Log Viewer
+![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4.png)
+
+Unit Of Work Viewer
+![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-5.png)
+
+Timeperiods filter
+![Timeperiods filter](https://github.com/mushkevych/wiki_media/raw/master/scheduler-6.png)
