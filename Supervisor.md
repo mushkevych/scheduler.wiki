@@ -9,6 +9,7 @@ At this point, newly created Supervisor daemon performs two actions:
 * communicates with MongoDB and reads entry for box_id from **box_configuration_collection**
 
 It can be in form of:
+
     {'box_id': 'DEV',
     'process_list' : {
         'SiteHourlyAggregator' : {'state' : 'state_on', 'pid' : null},
@@ -20,7 +21,8 @@ It can be in form of:
     }}
 
 After initialization, Supervisor starts all Python processes. For this, it reads process name and retrieves (for example **SiteDailyAggregator**) its fully qualified classname from **process_context.py**.
-In our example it is: _CLASSNAME: 'workers.hadoop_aggregator_driver.HadoopAggregatorDriver'
+In our example it is: _CLASSNAME: 'workers.hadoop_aggregator_driver.HadoopAggregatorDriver'.
+
 As soon as process is started, Supervisor updates MongoDB entry with Process ID (pid). By doing so, we can restart Supervisor itself multiple times without spawning additional processes, but to relay and continue work of its predecessor. 
 
 Every 5 seconds Supervisor checks processes by their pid, and performs one of:
