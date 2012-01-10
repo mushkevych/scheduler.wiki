@@ -13,6 +13,8 @@ In fact its a state-machine, that allow each job to be in one of STATE_SKIPPED, 
 [Go to](wiki/Installation)
 1. General principles of work 
 [Go to](wiki/Concept)
+1. Lifecycle for timeperiods and unit_of_work
+[Go to](wiki/Lifecycle)
 1. Examples: site hourly aggregator
 [Go to](wiki/Example)
 1. Use-cases
