@@ -5,6 +5,9 @@ To install Scheduler:
 1. Install MongoDB, where Scheduler holds of the system-level information
 Refer to [this page](http://www.mongodb.org/display/DOCS/Quickstart+Unix)
 
+1. Install RabbitMQ that is used by Scheduler as communication bus between its components. 
+Refer to [this page](http://www.rabbitmq.com/download.html)
+
 1. Checkout project from git to <directory>
 
 1. Go to <directory> and invoke installation:
