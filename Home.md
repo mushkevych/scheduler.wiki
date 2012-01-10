@@ -18,6 +18,6 @@ In fact its a state-machine, that allow each job to be in one of STATE_SKIPPED, 
 1. Lifecycle for timeperiods and unit_of_work
 [Go to](wiki/Lifecycle)
 1. Scheduler MX
-[Go to](wiki/Scheduler MX)
+[Go to](wiki/SchedulerMX)
 1. Process Supervisor
 [Go to](wiki/Supervisor)
