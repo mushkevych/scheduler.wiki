@@ -36,6 +36,7 @@ Since Supervisor is a daemon, there is no way to perform direct interaction with
 
 * `python launch.py -r` starts Supervisor. All processes started by its predecessors and still healthy and running will be kept alive. All processes marked as **state_on** and not running - will be started; all processes currently running, but marked as **state_off** will be killed and cleaned.
 * `python launch.py -k` stops/kills Supervisor. No processes started by Supervisor will be effected - they will continue to operate unsupervised.
-* `python launch.py -k -a SiteDailyAggregator` marks SiteDailyAggregator to be killed and never started again
+* `python launch.py -k -a SiteDailyAggregator` marks SiteDailyAggregator to be killed and never started again.
 Note: works only if Supervisor daemon is running.
-* `python launch.py -r -a SiteDailyAggregator` marks SiteDailyAggregator to be started (if not running already). Note: works only if Supervisor daemon is running.
+* `python launch.py -r -a SiteDailyAggregator` marks SiteDailyAggregator to be started (if not running already). 
+Note: works only if Supervisor daemon is running.
