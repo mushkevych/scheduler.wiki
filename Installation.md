@@ -18,14 +18,14 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 
 1. Setup MongoDB schema and initial system properties:
 
-    cd db
-    sh setup.sh 
-    cd ..
+    `cd db`
+    `sh setup.sh`
+    `cd ..`
 
 1. Create log folder:
 
-    sudo mkdir /var/log/synergy-data
-    sudo chmod 777 /var/log/synergy-data
+    `sudo mkdir /var/log/synergy-data`
+    `sudo chmod 777 /var/log/synergy-data`
 
 1. Start the whole system:
 `python launch.py -r`
