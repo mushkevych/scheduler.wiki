@@ -22,3 +22,5 @@ In fact its a state-machine, that allow each job to be in one of STATE_SKIPPED, 
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
 [Go to](wiki/Supervisor)
+1. Instruction: adding new vertical to the Scheduler
+[Go to](wiki/AddingVertical)
