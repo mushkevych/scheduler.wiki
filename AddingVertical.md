@@ -33,4 +33,4 @@ Let it be PROCESS_NEW_VERTICAL
 `sh setup.sh`
 
 1. Start the Scheduler, as advices in 
-[]
+[Go to](wiki/Installation)
