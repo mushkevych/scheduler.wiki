@@ -11,21 +11,21 @@ We will use next components:
 Scheduler starts with building timetable for every vertical. Instructions are stored in scheduler_configuration_collection in MongoDB. It is populated as following:
 
     db.createCollection('scheduler_configuration_collection');
-    db.scheduler_configuration_collection.ensureIndex( {entry_name : 1}, {unique: true} );
+    db.scheduler_configuration_collection.ensureIndex( {process_name : 1}, {unique: true} );
 
     // *** VERTICAL AGGREGATORS ***
-    db.scheduler_configuration_collection.insert({'entry_name': 'site_hourly_agg', 'interval_seconds': 600, 'type': 'type_vertical_aggregator', 'process_name': 'SiteHourlyAggregator'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'site_daily_agg', 'interval_seconds': 1800, 'type': 'type_vertical_aggregator', 'process_name': 'SiteDailyAggregator'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'site_monthly_agg', 'interval_seconds': 10800, 'type': 'type_vertical_aggregator', 'process_name': 'SiteMonthlyAggregator'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'site_yearly_agg', 'interval_seconds': 21600, 'type': 'type_vertical_aggregator', 'process_name': 'SiteYearlyAggregator'});
+    db.scheduler_configuration_collection.insert({'process_name': 'SiteHourlyAggregator', 'interval_seconds': 20});
+    db.scheduler_configuration_collection.insert({'process_name': 'SiteDailyAggregator', 'interval_seconds': 40});
+    db.scheduler_configuration_collection.insert({'process_name': 'SiteMonthlyAggregator', 'interval_seconds': 10800});
+    db.scheduler_configuration_collection.insert({'process_name': 'SiteYearlyAggregator', 'interval_seconds': 21600});
 
-    db.scheduler_configuration_collection.insert({'entry_name': 'client_daily_agg', 'interval_seconds': 10800, 'type': 'type_horizontal_aggregator', 'process_name': 'ClientDailyAggregator'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'client_monthly_agg', 'interval_seconds': 21600, 'type': 'type_horizontal_aggregator', 'process_name': 'ClientMonthlyAggregator'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'client_yearly_agg', 'interval_seconds': 43200, 'type': 'type_horizontal_aggregator', 'process_name': 'ClientYearlyAggregator'});
+    db.scheduler_configuration_collection.insert({'process_name': 'ClientMonthlyAggregator', 'interval_seconds': 10800});
+    db.scheduler_configuration_collection.insert({'process_name': 'ClientMonthlyAggregator', 'interval_seconds': 21600});
+    db.scheduler_configuration_collection.insert({'process_name': 'ClientYearlyAggregator', 'interval_seconds': 43200});
 
-    db.scheduler_configuration_collection.insert({'entry_name': 'alert_daily_worker', 'interval_seconds': 10800, 'type': 'type_alert', 'process_name': 'AlertDailyWorker'});
-    db.scheduler_configuration_collection.insert({'entry_name': 'garbage_collector', 'interval_seconds': 600, 'type': 'type_garbage_collector', 'process_name': 'GarbageCollectorWorker'});
-
+    db.scheduler_configuration_collection.insert({'process_name': 'AlertDailyWorker', 'interval_seconds': 10800});
+    db.scheduler_configuration_collection.insert({'process_name': 'GarbageCollectorWorker', 'interval_seconds': 60});
+    
 
 For every record in the DB, Scheduler starts a thread that wakes up every **interval_seconds**. In presented case, we have SiteHourlyAggregator being triggered every 600 secs (10 min) to sum-up all information for given hourly time-period. The same triggering time frame has GarbageCollector.
 
