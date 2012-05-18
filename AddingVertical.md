@@ -21,8 +21,8 @@ Let it be PROCESS_NEW_VERTICAL
          ...
          # declaring the vertical
          self.new_vertical = TwoLevelTree(process_context.PROCESS_NEW_VERTICAL, # process name
-                                          'new_vertical',  # string name used at MX Web page for this process
-                                          MX_PAGE_TRAFFIC) # name of the MX Web page itself
+         'new_vertical',  # string name used at MX Web page for this process
+         MX_PAGE_TRAFFIC) # name of the MX Web page itself
 
          # enlisting the vertical into the list of trees 
          self.trees.append(self.new_vertical)
