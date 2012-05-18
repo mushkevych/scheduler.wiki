@@ -6,14 +6,14 @@ For illustration purposes, let's reuse TwoLevelTree.
 1. Describe the processes fuelling the vertical at system/process_context.py
 Let it be PROCESS_NEW_VERTICAL
 
->        PROCESS_NEW_VERTICAL: _create_context_entry(
->            process_name=PROCESS_NEW_VERTICAL,
->            classname='your.python.class',
->            token='new_vertical',
->            time_qualifier=QUALIFIER_REAL_TIME,
->            queue=QUEUE_RAW_DATA,
->            routing=ROUTING_IRRELEVANT,
->            exchange=EXCHANGE_RAW_DATA),
+        PROCESS_NEW_VERTICAL: _create_context_entry(
+            process_name=PROCESS_NEW_VERTICAL,
+            classname='your.python.class',
+            token='new_vertical',
+            time_qualifier=QUALIFIER_REAL_TIME,
+            queue=QUEUE_RAW_DATA,
+            routing=ROUTING_IRRELEVANT,
+            exchange=EXCHANGE_RAW_DATA),
 
 1. Add declaration of the PROCESS_NEW_VERTICAL instance in TimeTable (scheduler/time_table.py) class:
 
