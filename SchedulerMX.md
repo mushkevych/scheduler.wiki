@@ -7,7 +7,8 @@ There are 3 main views of the MX:
 
 Additional features:
 
-* Ability to change triggering interval 
+* Switch On/Off timer for particular process
+* Change time interval between calls for particular process
 * View log (32 last messages of the log are persistent)
 * View related unit_of_work
 * Request timeperiod to be skipped
