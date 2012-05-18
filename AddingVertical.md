@@ -39,7 +39,7 @@ Let it be PROCESS_NEW_VERTICAL
 
 1. Edit db/mongodb_scheduler_configuration.js to specify triggering frequency for PROCESS_NEW_VERTICAL:
 
->     db.scheduler_configuration_collection.insert({'process_name': 'ProcessNewVertical', 'interval_seconds': 1800});
+>     db.scheduler_configuration_collection.insert({'process_name': 'ProcessNewVertical', 'state' : 'state_on', 'interval_seconds': 1800});
 
 1. Update mongodb configuration:
 `sh setup.sh`
