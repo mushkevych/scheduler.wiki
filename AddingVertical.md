@@ -32,17 +32,17 @@ Let it be PROCESS_NEW_VERTICAL
 
 1. Edit db/mongodb_box_configuration.js to include PROCESS_NEW_VERTICAL in list of processes controlled by Scheduler:
 
->     db.box_configuration_collection.insert({'box_id': 'DEV',
->         'process_list' : {
->             ...
->             'ProcessNewVertical' : {'state' : 'state_on', 'pid' : null},
+     db.box_configuration_collection.insert({'box_id': 'DEV',
+         'process_list' : {
+             ...
+             'ProcessNewVertical' : {'state' : 'state_on', 'pid' : null},
 
 1. Edit db/mongodb_scheduler_configuration.js to specify triggering frequency for PROCESS_NEW_VERTICAL:
 
->     db.scheduler_configuration_collection.insert({'process_name': 'ProcessNewVertical', 'state' : 'state_on', 'interval_seconds': 1800});
+     db.scheduler_configuration_collection.insert({'process_name': 'ProcessNewVertical', 'state' : 'state_on', 'interval_seconds': 1800});
 
 1. Update mongodb configuration:
-`sh setup.sh`
+    `sh setup.sh`
 
 1. Start the Scheduler, as advices in 
 [Go to](wiki/Installation)
