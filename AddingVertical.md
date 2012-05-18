@@ -17,14 +17,14 @@ Let it be PROCESS_NEW_VERTICAL
 
 1. Add declaration of the PROCESS_NEW_VERTICAL instance in TimeTable (scheduler/time_table.py) class:
 
-     def __init__(self, logger):
-         ...
-         # declaring the vertical
-         self.new_vertical = TwoLevelTree(process_context.PROCESS_NEW_VERTICAL, # process name
-         'new_vertical',  # string name used at MX Web page for this process
-         MX_PAGE_TRAFFIC) # name of the MX Web page itself
-         # enlisting the vertical into the list of trees 
-         self.trees.append(self.new_vertical)
+        def __init__(self, logger):
+                ...
+                # declaring the vertical
+                self.new_vertical = TwoLevelTree(process_context.PROCESS_NEW_VERTICAL, # process name
+                'new_vertical',  # string name used at MX Web page for this process
+                MX_PAGE_TRAFFIC) # name of the MX Web page itself
+                # enlisting the vertical into the list of trees 
+                self.trees.append(self.new_vertical)
 
 1. In case new vertical have any dependencies on other verticals, register it in 
 `TimeTable._register_dependents` method
