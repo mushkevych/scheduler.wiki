@@ -8,7 +8,7 @@ Let it be PROCESS_NEW_VERTICAL
 
         PROCESS_NEW_VERTICAL: _create_context_entry(
             process_name=PROCESS_NEW_VERTICAL,
-            classname='your.python.class',
+            classname='your_module_name.your_class_name.starter_method_name',
             token='new_vertical',
             time_qualifier=QUALIFIER_REAL_TIME,
             queue=QUEUE_RAW_DATA,
@@ -32,14 +32,14 @@ Let it be PROCESS_NEW_VERTICAL
 
 1. Edit db/mongodb_box_configuration.js to include PROCESS_NEW_VERTICAL in list of processes controlled by Scheduler:
 
-        db.box_configuration_collection.insert({'box_id': 'DEV',
+        db.box_configuration.insert({'box_id': 'DEV',
                 'process_list' : {
                 ...
                 'ProcessNewVertical' : {'state' : 'state_on', 'pid' : null},
 
 1. Edit db/mongodb_scheduler_configuration.js to specify triggering frequency for PROCESS_NEW_VERTICAL:
 
-        db.scheduler_configuration_collection.insert({'process_name': 'ProcessNewVertical', 'state' : 'state_on', 'interval_seconds': 1800});
+        db.scheduler_configuration.insert({'process_name': 'ProcessNewVertical', 'state' : 'state_on', 'interval_seconds': 1800});
 
 1. Update mongodb configuration:
         `sh setup.sh`
