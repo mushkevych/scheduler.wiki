@@ -6,7 +6,7 @@ Supervisor is started from launch.py script by:
 At this point, newly created Supervisor daemon performs two actions:
 
 * navigates to **/etc/synergy-data.conf** (property defines by **config_file** setting) and reads **box_id** from there.
-* communicates with MongoDB and reads entry for box_id from **box_configuration_collection**
+* communicates with MongoDB and reads entry for box_id from **box_configuration**
 
 It can be in form of:
 
