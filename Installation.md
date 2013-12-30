@@ -3,7 +3,7 @@ Scheduler is written in Python and uses virtual environment for deploying its en
 To install Scheduler:
 
 1. Install MongoDB, where Scheduler holds of the system-level information
-Refer to [this page](http://www.mongodb.org/display/DOCS/Quickstart+Unix)
+Refer to [this page](http://docs.mongodb.org/manual/administration/install-on-linux/)
 
 1. Install RabbitMQ that is used by Scheduler as communication bus between its components. 
 Refer to [this page](http://www.rabbitmq.com/download.html)
