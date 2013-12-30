@@ -5,7 +5,7 @@ To install Scheduler:
 1. Install MongoDB, where Scheduler holds of the system-level information
 Refer to [this page](http://docs.mongodb.org/manual/administration/install-on-linux/)
 
-1. Install RabbitMQ that is used by Scheduler as communication bus between its components. 
+1. Install RabbitMQ that is used by Scheduler as a communication bus between its components. 
 Refer to [this page](http://www.rabbitmq.com/download.html)
 
 1. Checkout project from git to <directory>
@@ -19,18 +19,22 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. Setup MongoDB schema and initial system properties:
 
 >     cd db
+>     cd schema
 >     sh setup.sh
 >     cd ..
 
 1. Create log folder:
 
->     sudo mkdir /var/log/synergy-data
->     sudo chmod 777 /var/log/synergy-data
+>     sudo mkdir /var/log/synergy-scheduler
+>     sudo chmod 777 /var/log/synergy-scheduler
 
 1. Start the whole system:
-`python launch.py -r`
+`python launch.py -r --app Supervisor`
 
-1. Monitor the logs in /var/log/synergy-data for errors and navigate to: localhost:5000 for Scheduler MX page
+1. Check number of started processes:
+`ps aux | grep Synergy` 
+
+1. Monitor the logs in /var/log/synergy-scheduler for errors and navigate to: http://localhost:5000 for Scheduler MX page
 
 1. You can kill all of the spawn processes by:
 `ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`
