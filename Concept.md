@@ -1,7 +1,8 @@
-Scheduler is state machine that works with concept of time-period. 
+Scheduler is state machine that works with concept of timeperiod. Simply speaking timeperiod represents a time window we are interested in, and is encoded in format: YYYYMMDDHH
+For instance timeperiod 2014011501 stands for 1 hour slice: from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014
 
 ### Timeperiods
-Timeperiod can be either:
+Timeperiod could be either:
 
 * hourly 
 * daily
@@ -10,10 +11,14 @@ Timeperiod can be either:
 
 For example: 
 
-* Statistics (number of page-views, number of unique visitors, etc) for particular domain **a.com** for period from 10:00:00 of 1 of Jan 2011 till 10:59:59 of 1 of Jan 2011 comprise **hourly period** of statistics.
+* Statistics (number of page-views, number of unique visitors, etc) for particular domain **a.com** for period from 10:00:00 of 1 of Jan 2011 till 10:59:59 of 1 of Jan 2011 comprise **hourly period** of statistics. 
+Corresponding timeperiod will look as: 2011010110
 * Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 1 of Jan 2011 comprise **daily period** statistics
+Corresponding timeperiod will look as: 2011010100
 * Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 31 of Jan 2011 comprise **monthly period** statistics
+Corresponding timeperiod will look as: 2011010000
 * All-year statistics result in **yearly period**
+Corresponding timeperiod will look as: 2011000000
 
 ### Verticals
 Scheduler organize timperiods in tree-like structures.
@@ -21,7 +26,7 @@ root <- yearly periods <- monthly periods <- daily periods <- hourly periods
 
 Each level of the tree can be considered as complete only if all nested timeperiods are in STATE_PROCESSED or STATE_SKIPPED states
 
-For example: since **daily period** nests 24 **hourly periods** we need all of them to complete before we can declare **daily period** completed.
+For example: since **daily period** nests 24 **hourly periods** we need all of them to complete before **daily period** could be declared complete.
 
 Trees can have following number of levels:
 
@@ -31,8 +36,8 @@ Trees can have following number of levels:
 
 Tree presented above, presents a **vertical**. Term **vertical** underlines downwards dependency: yearly periods depends on monthly; monthly depends on the daily; daily on hourly.
 
-### Processes & Timperiods
-Each level in the tree is suppose to be managed by a separate process/aggregator. 
+### Processes & Timeperiods
+Each level in the tree is supposed to be managed by a separate process/aggregator. 
 For example: <site> **hourly period** statistics by "site_hourly_aggregator", <site> **daily period** statistics - by "site_daily_aggregator", etc.
 
 ### Dependencies between verticals 
