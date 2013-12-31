@@ -11,14 +11,14 @@ Timeperiod could be either:
 
 For example: 
 
-* Statistics (number of page-views, number of unique visitors, etc) for particular domain **a.com** for period from 10:00:00 of 1 of Jan 2011 till 10:59:59 of 1 of Jan 2011 comprise **hourly period** of statistics. 
-Corresponding timeperiod will look as: 2011010110
-* Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 1 of Jan 2011 comprise **daily period** statistics
-Corresponding timeperiod will look as: 2011010100
-* Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 31 of Jan 2011 comprise **monthly period** statistics
-Corresponding timeperiod will look as: 2011010000
-* All-year statistics result in **yearly period**
-Corresponding timeperiod will look as: 2011000000
+* Statistics (number of page-views, number of unique visitors, etc) for particular domain **a.com** for period from 10:00:00 of 1 of Jan 2011 till 10:59:59 of 1 of Jan 2011 comprise **hourly period** of statistics.  
+Corresponding timeperiod will look as: **2011010110**  
+* Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 1 of Jan 2011 comprise **daily period** statistics.  
+Corresponding timeperiod will look as: **2011010100**  
+* Statistics aggregation from 00:00:00 of 1 of Jan 2011 till 23:59:59 of 31 of Jan 2011 comprise **monthly period** statistics.  
+Corresponding timeperiod will look as: **2011010000**  
+* All-year statistics result in **yearly period**  
+Corresponding timeperiod will look as: **2011000000**  
 
 ### Verticals
 Scheduler organize timperiods in tree-like structures.
