@@ -1,6 +1,10 @@
 Scheduler is written in Python and uses virtual environment for deploying its environment.
 
-To install Scheduler:
+OS-level dependencies:
+
+1. $> apt-get install python-setuptools python-dev build-essential checkinstall
+
+Synergy Scheduler level dependencies:
 
 1. Install MongoDB, where Scheduler holds of the system-level information
 Refer to [this page](http://docs.mongodb.org/manual/administration/install-on-linux/)
