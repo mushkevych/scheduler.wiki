@@ -12,7 +12,7 @@ Additional features:
 * View log (32 last messages of the log are persistent)
 * View related unit_of_work
 * Request timeperiod to be skipped
-* Request timeperiod to be reprocessed 
+* Request timeperiod to be reprocessed. All dependant timeperiods will be marked for re-processing.  
 
 Screenshots:
 Scheduler state snapshot
