@@ -41,6 +41,6 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. Monitor the logs in /mnt/logs/synergy-scheduler for errors and navigate to: http://localhost:5000 for Scheduler MX page
 
 1. You can kill all of the spawn processes by:  
-`ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`
+`ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`  
 or by executing shell script:  
 `sh scripts\kill_all.sh` 
