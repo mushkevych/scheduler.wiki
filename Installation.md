@@ -29,8 +29,8 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 
 1. Create log folder:
 
->     sudo mkdir /var/log/synergy-scheduler
->     sudo chmod 777 /var/log/synergy-scheduler
+>     sudo mkdir /mnt/logs/synergy-scheduler
+>     sudo chmod 777 /mnt/logs/synergy-scheduler
 
 1. Start the whole system:
 `python launch.py -r --app Supervisor`
@@ -38,7 +38,9 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. Check number of started processes:
 `ps aux | grep Synergy` 
 
-1. Monitor the logs in /var/log/synergy-scheduler for errors and navigate to: http://localhost:5000 for Scheduler MX page
+1. Monitor the logs in /mnt/logs/synergy-scheduler for errors and navigate to: http://localhost:5000 for Scheduler MX page
 
-1. You can kill all of the spawn processes by:
+1. You can kill all of the spawn processes by:  
 `ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`
+or by executing shell script:  
+`sh scripts\kill_all.sh` 
