@@ -1,9 +1,11 @@
 Scheduler MX is management extension mocked from JMX.
-There are 3 main views of the MX: 
+There are 5 *types* of tabs in the MX: 
 
-* Scheduler state snapshot, presenting running threads and next activation time for them
+* **scheduler managed entries** tab representing registered managed processes details of their setup
+* **scheduler freerun entries** tab representing freerun processes details of their setup
+* **processing statements** tab allows to filter out/slice all jobs for particular timeperiod
+* **timetable details** tab represents timetable trees known to the system and dependencies between them
 * Business logic views (for example: page consolidating traffic timeperiods or financial timeperiods)
-* Filter to view all timeperiods for given time stamp
 
 Additional features:
 
