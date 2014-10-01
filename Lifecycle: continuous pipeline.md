@@ -23,6 +23,3 @@ During re-triggering state is changed to STATE_REQUESTED and unit_of_work Object
 In case unit of work has crossed 48 hour-life-support time frame, GarbageCollector switches it to the STATE_CANCELED state.
 
 As soon as Scheduler sees unit_of_work in state STATE_CANCELED, it marks the timeperiod as STATE_SKIPPED.  
-
-unit_of_work state diagram  
-![unit_of_work state diagram](https://github.com/mushkevych/wiki_media/raw/master/unit_of_work_states.png)
