@@ -38,19 +38,19 @@ Trees above underline downwards dependency: yearly periods depend on monthly; mo
 
 ### Processes & Timeperiods
 Each level in the tree is managed by a designated process/aggregator. 
-For example: *site* **hourly period** statistics by "site_hourly_aggregator", *site* **daily period** statistics - by "site_daily_aggregator", etc.
+For example: \<site\> **hourly period** statistics by "site_hourly_aggregator", \<site\> **daily period** statistics - by "site_daily_aggregator", etc.
 
 ### Dependencies between trees
-It is common for trees to have dependencies. 
-For example: to calculate Revenue Per Click, we need two numbers: number_of_clicks from *site tree* and revenue from *financial tree*.  
-Both numbers are required to compute `Revenue Per Click = number_of_clicks / revenue`. Thus, tree *financial post-processing* will depend on both *site tree* and *financial tree*.  
+It is common for trees to have dependencies.  
+For example: to calculate Revenue Per Click, we need two numbers: number_of_clicks from \<site tree\> and revenue from \<financial tree\>.  
+Both numbers are required to compute `Revenue Per Click = number_of_clicks / revenue`. Thus, tree \<financial post-processing\> will depend on both \<site tree\> and \<financial tree\>.  
 
 Dependencies are registered in the context.py block defining the tree. They are time qualifier-dependent.
-Such that, daily timeperiods from *site tree* can be dependent on daily timeperiods from *financial tree*. Consequentially, **hourly** timeperiods of tree A can not block **daily** timeperiods from dependent tree B, as they belong to different time-aggregation groups.
+Such that, daily timeperiods from \<site tree\> can be dependent on daily timeperiods from \<financial tree\>. Consequentially, **hourly** timeperiods of tree A can not block **daily** timeperiods from dependent tree B, as they belong to different time-aggregation groups.
 
 Dependencies can be of following types:
 
 * **type_blocking_dependencies** any processing of dependent timeperiods is blocked until blocking timeperiods are processed.  
 Interesting use-case is when one of blocking timeperiods is in STATE_SKIPPED. In this case, dependent timeperiod is also moved to STATE_SKIPPED  
-* **type_blocking_children** any processing of higher time granularity is blocked until all nested chilren timeperiods are processed.  
+* **type_blocking_children** any processing of higher time granularity is blocked until all nested children timeperiods are processed.  
 * **type_managed** dependency allows processing of the dependent timeperiod, however finalization of the dependent timeperiod is not allowed unless blocking timeperiod is in STATE_PROCESSED  
