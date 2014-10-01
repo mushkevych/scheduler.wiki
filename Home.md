@@ -20,8 +20,14 @@ Synergy Scheduler hosts multiple **state-machines**. Each process is allowed to 
 [Go to](wiki/Concept)
 1. Examples: site hourly aggregator
 [Go to](wiki/Example)
-1. Lifecycle for timeperiods and unit_of_work
-[Go to](wiki/Lifecycle)
+1. Lifecycle for continuous state machine
+[Go to](wiki/Lifecycle:-continuous-state-machine)
+1. Lifecycle for discrete state machine
+[Go to](wiki/Lifecycle:-discrete-state-machine)
+1. Lifecycle for simplified discrete state machine
+[Go to](wiki/Lifecycle:-simplified-discrete-state-machine)
+1. Lifecycle for unit_of_work
+[Go to](wiki/Lifecycle:-unit_of_work)
 1. Scheduler MX
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
