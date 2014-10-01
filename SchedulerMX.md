@@ -1,5 +1,5 @@
-Scheduler MX is management extension mocked from JMX.
-There are 5 *types* of tabs in the MX: 
+Scheduler MX is a management Web UI extension for Synergy Scheduler.
+There are 5 **types** of tabs in the MX: 
 
 * **scheduler managed entries** tab representing registered managed processes details of their setup
 * **scheduler freerun entries** tab representing freerun processes details of their setup
