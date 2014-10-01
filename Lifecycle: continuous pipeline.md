@@ -12,7 +12,7 @@ Any dependent timeperiods will be marked as STATE_SKIPPED too.
 * In case a user requests to skip the timeperiod over UI, Scheduler moves timeperiod's state to STATE_SKIPPED.
 
 Continuous state machine diagram
-![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/timetable_record_states.png)
+![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/sm_continuous_states.png)
 
 Few words about GarbageCollector's algorithm.
 It selects all units of work satisfying next criteria and re-triggers them:
