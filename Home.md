@@ -33,4 +33,4 @@ Synergy Scheduler hosts multiple **state-machines**. Each process is allowed to 
 1. Know-how: site_hourly_aggregator is configured and works
 [Go to](wiki/Know-how:-site_hourly_aggregator-is-configured-and-works)
 1. Know-how: add a new tree/process
-[Go to](wiki/Adding-new-tree-to-the-Timetable)
+[Go to](wiki/Know-how:-add-a-new-tree-and-process-to-the-Timetable)
