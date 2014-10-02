@@ -32,5 +32,5 @@ Synergy Scheduler hosts multiple **state-machines**. Each process is allowed to 
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
 [Go to](wiki/Supervisor)
-1. Instruction: adding new vertical to the Scheduler
-[Go to](wiki/AddingVertical)
+1. Instruction: adding new tree and a process to the Scheduler
+[Go to](wiki/Adding-new-tree-to-the-Timetable)
