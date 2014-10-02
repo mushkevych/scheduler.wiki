@@ -1,4 +1,4 @@
-### Scheduler wiki!
+### Synergy Scheduler
 
 1. Overview
 [Go to](wiki/Overview)
