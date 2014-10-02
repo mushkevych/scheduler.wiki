@@ -1,1 +1,1 @@
-[Content Index](/Home)
+[Content Index](https://github.com/mushkevych/scheduler/wiki/Home)
