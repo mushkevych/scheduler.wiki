@@ -1,5 +1,5 @@
-Scheduler hosts multiple state machines that are managing jobs. Simply speaking every job run is tightly coupled with something called timeperiod. It represents a time window this job should cover, and is encoded in format: YYYYMMDDHH
-For instance timeperiod 2014011501 stands for 1 hour slice: from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014
+Scheduler hosts multiple state machines that are managing jobs. Simply speaking every job run is tightly coupled with something called timeperiod. It represents a time window this job should cover, and is encoded in format: YYYYMMDDHH.  
+For instance timeperiod 2014011501 stands for 1 hour slice: from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014  
 
 ### Timeperiods
 Timeperiod could be either:
