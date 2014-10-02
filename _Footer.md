@@ -1,1 +1,1 @@
-[Content Index](wiki/Home)
+[Content Index](/Home)
