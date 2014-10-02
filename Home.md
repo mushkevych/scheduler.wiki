@@ -18,8 +18,6 @@ Synergy Scheduler hosts multiple **state-machines**. Each process is allowed to 
 [Go to](wiki/Installation)
 1. General principles of work 
 [Go to](wiki/Concept)
-1. Examples: site hourly aggregator
-[Go to](wiki/Example)
 1. State Machine Diagram: continuous
 [Go to](wiki/State-Machine-Diagram:-continuous)
 1. State Machine Diagram: discrete
@@ -32,5 +30,7 @@ Synergy Scheduler hosts multiple **state-machines**. Each process is allowed to 
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
 [Go to](wiki/Supervisor)
-1. Instruction: adding new tree and a process to the Scheduler
+1. Know-how: site_hourly_aggregator is configured and works
+[Go to](wiki/Know-how:-site_hourly_aggregator-is-configured-and-works)
+1. Know-how: add a new tree/process
 [Go to](wiki/Adding-new-tree-to-the-Timetable)
