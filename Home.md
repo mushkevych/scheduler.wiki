@@ -17,7 +17,7 @@
 1. Scheduler MX
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
-[Go to](wiki/Supervisor)
+[Go to](wiki/Synergy-Supervisor)
 1. Know-how: site_hourly_aggregator is configured and works
 [Go to](wiki/Know-how:-site_hourly_aggregator-is-configured-and-works)
 1. Know-how: add a new tree/process
