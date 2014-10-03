@@ -13,13 +13,3 @@ Any dependent timeperiods will be marked as STATE_SKIPPED too.
 
 Continuous state machine diagram
 ![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/sm_continuous_states.png)
-
-Few words about GarbageCollector's algorithm.
-It selects all units of work satisfying next criteria and re-triggers them:
-
-* Units of work must have **created_at** timestamp within last 48 hours
-* Units of work must be in STATE_IN_PROGRESS, STATE_REQUESTED, STATE_INVALID states
-During re-triggering state is changed to STATE_REQUESTED and unit_of_work ObjectId (record id in the DB) is placed into MQ destined to the proper worker/aggregator  
-In case unit of work has crossed 48 hour-life-support time frame, GarbageCollector switches it to the STATE_CANCELED state.
-
-As soon as Scheduler sees unit_of_work in state STATE_CANCELED, it marks the timeperiod as STATE_SKIPPED.  
