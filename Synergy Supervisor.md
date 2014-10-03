@@ -10,8 +10,7 @@ At this point, newly created Supervisor daemon performs two actions:
 
 It can be in form of:
 
-    {'box_id': 'DEV',
-    'process_list' : {
+    {'box_id': 'DEV', 'process_list' : {
         'SiteHourlyAggregator' : {'state' : 'state_on', 'pid' : null},
         'SiteDailyAggregator' : {'state' : 'state_on', 'pid' : null},
         'SingleSessionWorker_00' : {'state' : 'state_on', 'pid' : null},
@@ -20,8 +19,8 @@ It can be in form of:
         'Scheduler' : {'state' : 'state_on', 'pid' : null}
     }}
 
-After initialization, Supervisor starts all relevant Python processes. For this, it reads process name and retrieves (for example **SiteDailyAggregator**) its fully qualified classname starter from **context.py**.
-In our example it is: 'workers.site_daily_aggregator.SiteDailyAggregator.start'.
+After initialization, Supervisor starts all relevant Python processes. For this, it reads process name and retrieves its fully qualified classname starter from **context.py**.
+It is `workers.site_daily_aggregator.SiteDailyAggregator.start` for **SiteDailyAggregator**
 
 As soon as the process is started, Supervisor updates MongoDB entry with Process ID (pid). By doing so Supervisor could itself be restarted multiple times without interrupting work of the existing synergy processes or spawning another copy of such processes, and to relay and continue work of its predecessor. 
 
