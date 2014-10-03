@@ -1,5 +1,6 @@
-Scheduler hosts multiple state machines that are managing jobs. Simply speaking every job run is tightly coupled with something called timeperiod. It represents a time window this job should cover, and is encoded in format: YYYYMMDDHH.  
-For instance timeperiod 2014011501 stands for 1 hour slice: from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014  
+Synergy Scheduler supervises execution of multiple processes and their jobs. Every process chooses its governing state machine. Every job run is tightly coupled with something called timeperiod. It represents a time window this job is responsible for. Timeperiod is encoded in format: YYYYMMDDHH.  
+For instance a timeperiod **2014011501** stands for 1 hour slice from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014.  
+With a given process **site_statistics** and a timeperiod 2014011501, the **job** is responsible for processing data from 1-hour slice and computing site statistics out of it.
 
 ### Timeperiods
 Timeperiod could be either:
