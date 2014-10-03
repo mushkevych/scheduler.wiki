@@ -4,7 +4,7 @@
 [Go to](wiki/Overview)
 1. Installation
 [Go to](wiki/Installation)
-1. General principles of work 
+1. Concepts and terminology
 [Go to](wiki/Concept)
 1. State Machine Diagram: continuous
 [Go to](wiki/State-Machine-Diagram:-continuous)
