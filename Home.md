@@ -14,6 +14,8 @@
 [Go to](wiki/State-Machine-Diagram:-simplified-discrete)
 1. Lifecycle for unit_of_work
 [Go to](wiki/Lifecycle:-unit_of_work)
+1. Garbage Collector
+[Go to](wiki/Garbage-Collector)
 1. Scheduler MX
 [Go to](wiki/SchedulerMX)
 1. Process Supervisor
