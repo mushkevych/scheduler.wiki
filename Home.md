@@ -12,6 +12,8 @@
 [Go to](wiki/State-Machine-Diagram:-discrete)
 1. State Machine Diagram: simplified discrete
 [Go to](wiki/State-Machine-Diagram:-simplified-discrete)
+1. State Machine Diagram: freerun
+[Go to](wiki/State-Machine-Diagram:-freerun)
 1. Lifecycle for unit_of_work
 [Go to](wiki/Lifecycle:-unit_of_work)
 1. Garbage Collector
