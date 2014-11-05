@@ -17,26 +17,26 @@ Additional features:
 * Request job for a particular timeperiod to be Reprocessed. All dependant jobs/timeperiods in this and other trees will be marked for re-processing  
 
 Screenshots:
-Scheduler Managed Entries tab
+Scheduler Managed Entries tab  
 ![Scheduler Managed Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/scheduler-1.png)
 
-Scheduler Freerun Entries tab
+Scheduler Freerun Entries tab  
 ![Scheduler Freerun Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/scheduler-2.png)
 
-Business view: linear tree (filtering demonstrated)
+Business view: linear tree (filtering demonstrated)  
 ![Business view: linear tree](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3l.png)
 
-Business view: multi-level tree
+Business view: multi-level tree  
 ![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3m.png)
 
-Log Viewer
+Log Viewer  
 ![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4.png)
 
-Unit Of Work Viewer
+Unit Of Work Viewer  
 ![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-5.png)
 
-Processing Statements
+Processing Statements  
 ![Processing Statements](https://github.com/mushkevych/wiki_media/raw/master/scheduler-6.png)
 
-Timetable Details
+Timetable Details  
 ![Timetable Details](https://github.com/mushkevych/wiki_media/raw/master/scheduler-7.png)
