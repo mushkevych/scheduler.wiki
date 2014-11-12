@@ -9,14 +9,15 @@ There are two types of processes:
 
 Managed processes have following features:
 * They chose state machine to govern their execution
-* They could have dependencies or serve as a dependency-provider for other processes
-i.e. you can tell Scheduler: `wait for Process A to succeed on timeperiod T before running Process B on T`, * Garbage Collector provides fail-over mechanism for failed and abandoned unit_of_work
+* They could have dependencies or serve as a dependency-provider for other processes  
+i.e. you can instruct the Scheduler: `wait for Process A to succeed on timeperiod T before running Process B on T` 
+* Garbage Collector provides fail-over mechanism for failed and abandoned unit_of_work
 * Each process has a comprehensive history of its runs and state transfers
 
 Free-run process have following features:
 * Lightweight - no states, shallow history of runs; designed to function as a trigger only
 * No dependencies on other processes, and could not serve as a dependency themselves
-* No re-triggering of invalid/abandoned unit_of_work
+* No re-triggering of invalid/abandoned unit_of_work  
 i.e. Garbage Collector will skip all unit_of_work that belongs to free-run process
 
 ### Timeperiod
