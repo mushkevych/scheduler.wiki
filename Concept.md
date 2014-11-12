@@ -16,6 +16,7 @@ i.e. you can instruct the Scheduler: `wait for Process A to succeed on timeperio
 
 Free-run process have following features:
 * Lightweight - no states, shallow history of runs; designed to function as a trigger only
+* Protection from overloading the target worker by tracking the status of the task execution: should the worker be busy with the ongoing task when the next trigger occurs - Scheduler will send a remainder, rather than newly created task  
 * No dependencies on other processes, and could not serve as a dependency themselves
 * No re-triggering of invalid/abandoned unit_of_work  
 i.e. Garbage Collector will skip all unit_of_work that belongs to free-run process
