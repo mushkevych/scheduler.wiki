@@ -30,7 +30,8 @@ Business view: multi-level tree
 ![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3m.png)
 
 Log Viewer  
-![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4.png)
+![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4a.png)  
+![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4b.png)  
 
 Unit Of Work Viewer  
 ![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-5.png)
