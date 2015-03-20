@@ -78,7 +78,7 @@ Such that **daily** timeperiods from \<site tree\> can be dependent on **daily**
 
 Dependencies can be of following types:
 
-* **type_blocking_dependencies** any processing of dependent timeperiods is blocked until blocking timeperiods are processed.  
+* **blocking_dependencies** any processing of dependent timeperiods is blocked until blocking timeperiods are processed.  
 Interesting use-case is when one of blocking timeperiods is in STATE_SKIPPED. In this case, dependent timeperiod is also moved to STATE_SKIPPED  
-* **type_blocking_children** any processing of higher time granularity is blocked until all nested children timeperiods are processed.  
-* **type_managed** dependency allows processing of the dependent timeperiod, however finalization of the dependent timeperiod is not allowed unless blocking timeperiod is in STATE_PROCESSED  
+* **blocking_children** any processing of higher time granularity is blocked until all nested children timeperiods are processed.  
+* **blocking_normal** dependency allows processing of the dependent timeperiod, however finalization of the dependent timeperiod is not allowed unless blocking timeperiod is in STATE_PROCESSED  
