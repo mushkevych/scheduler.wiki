@@ -1,7 +1,7 @@
 Synergy Supervisor is a Python daemon that starts, monitors, restarts and if necessary kills other Python processes.
 
 Supervisor is started from launch.py script by:
-`python launch.py -r --app Supervisor`
+`python launch.py start Supervisor`
 
 At this point, newly created Supervisor daemon performs two actions:
 
@@ -33,9 +33,9 @@ Every 5 seconds Supervisor checks processes by their pid, and performs one of:
 
 Since Supervisor is a daemon, there is no way to perform direct interaction with it: stdio, stderr and stdout are muted. However Synergy Supervisor has build in functionality to change process' state in corresponding MongoDB entry:
 
-* `python launch.py -r --app Supervisor` starts Supervisor. All processes started by its predecessors and still healthy and running will be kept alive. All processes marked as **state_on** and not running - will be started; all processes currently running, but marked as **state_off** will be killed and cleaned.
-* `python launch.py -k --app Supervisor` stops/kills Supervisor. No processes started by Supervisor will be effected - they will continue to operate unsupervised.
-* `python launch.py -k --supervisor --app SiteDailyAggregator` marks SiteDailyAggregator to be killed and never started again.
+* `python launch.py start Supervisor` starts Supervisor. All processes started by its predecessors and still healthy and running will be kept alive. All processes marked as **state_on** and not running - will be started; all processes currently running, but marked as **state_off** will be killed and cleaned.
+* `python launch.py stop Supervisor` stops/kills Supervisor. No processes started by Supervisor will be effected - they will continue to operate unsupervised.
+* `python launch.py stop --super SiteDailyAggregator` marks SiteDailyAggregator to be killed and never started again.
 Note: works only if Supervisor daemon is running.
-* `python launch.py -r --supervisor --app SiteDailyAggregator` marks SiteDailyAggregator to be started (if not running already). 
+* `python launch.py start --super SiteDailyAggregator` marks SiteDailyAggregator to be started (if not running already). 
 Note: works only if Supervisor daemon is running.
