@@ -7,11 +7,10 @@ Synergy Scheduler comes with an illustration suite. This page describes in detai
 * GarbageCollector: reviews if any unit_of_work have failed and needs to be re-triggered 
 * Synergy Scheduler: responsible for triggering data processing and updating job state
 
-Synergy Scheduler starts with building each tree in the timetable. This information is taken from context.py. For instance, following block instructs scheduler to construct a FourLevelTree with site yearly, monthly, daily and hourly processes:   
+Synergy Scheduler starts with building each tree in the timetable. This information is taken from context.py. For instance, following block instructs scheduler to construct a tree enclosing site yearly, monthly, daily and hourly processes:   
 
     TREE_SITE_VERTICAL: _timetable_context_entry(
         tree_name=TREE_SITE_VERTICAL,
-        tree_classname='synergy.scheduler.tree.FourLevelTree',
         enclosed_processes=[PROCESS_SITE_YEARLY, PROCESS_SITE_MONTHLY, PROCESS_SITE_DAILY, PROCESS_SITE_HOURLY],
         dependent_on=[],
         mx_name=TOKEN_SITE,
@@ -19,21 +18,19 @@ Synergy Scheduler starts with building each tree in the timetable. This informat
 
 Each of referenced processes must be declared in the context.py as in the following snippet:  
 
-    PROCESS_SITE_HOURLY: _process_context_entry(
+    PROCESS_SITE_HOURLY: managed_context_entry(
         process_name=PROCESS_SITE_HOURLY,
         classname='workers.site_hourly_aggregator.SiteHourlyAggregator.start',
         token=TOKEN_SITE,
         time_qualifier=QUALIFIER_HOURLY,
-        exchange=EXCHANGE_MANAGED_WORKER,
-        process_type=TYPE_MANAGED,
         source=COLLECTION_SINGLE_SESSION,
-        sink=COLLECTION_SITE_HOURLY),
+        sink=COLLECTION_SITE_HOURLY,
+        state_machine_name=STATE_MACHINE_CONTINUOUS,
+        blocking_type=BLOCKING_NORMAL,
+        trigger_frequency='every 600')
 
-Next, process has to be assigned state machine and the triggering frequency. This is done in a separate file **mongodb_workers_schema.js** since frequency, governing state machine and other settings could be changed in run-time over UI:  
 
-```db.scheduler_managed_entry.insert({'process_name': 'SiteHourlyAggregator', 'state' : 'state_on', 'trigger_time': 'every 600', 'pipeline_name': 'continuous', 'process_type': 'type_managed'}); ```
-
-Above block will start a Scheduler thread that wakes at the **trigger_time**. In presented case, we have SiteHourlyAggregator being triggered every 600 secs (10 min) to sum-up all information for given hourly timeperiod. 
+Above block will start a Scheduler thread that wakes at the **trigger_frequency**. In presented case, we have SiteHourlyAggregator being triggered every 600 secs (10 min) to sum-up all information for given hourly timeperiod. 
 
 As soon as Scheduler thread, associated with SiteHourlyAggregator, wakes up - it identifies most current timeperiod for this process (i.e. most recent that has not been yet finalized), computes its LOWER and UPPER boundaries (in terms of object in the source table) and either:
 
