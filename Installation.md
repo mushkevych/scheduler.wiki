@@ -15,12 +15,15 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. Checkout project from git to <directory>
 
 1. Go to <directory> and invoke installation:
-`python launch.py -i`
+`python launch.py install`
 
 1. Verify installation, by running:
-`python launch.py -t`
+`python launch.py test`
 
-1. Setup MongoDB schema and initial system properties:
+1. Initialize Scheduler DB:
+`python launch.py db --flush`
+
+1. Initialize Supervisor schema:
 
 >     cd db
 >     cd schema
@@ -33,7 +36,7 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 >     sudo chmod 777 /mnt/logs/synergy-scheduler
 
 1. Start the whole system:
-`python launch.py -r --app Supervisor`
+`python launch.py start Supervisor`
 
 1. Check number of started processes:
 `ps aux | grep Synergy` 
@@ -43,4 +46,4 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. You can kill all of the spawn processes by:  
 `ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`  
 or by executing shell script:  
-`sh scripts\kill_all.sh` 
+`sh scripts/kill_all.sh` 
