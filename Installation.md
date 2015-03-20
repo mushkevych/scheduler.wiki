@@ -25,10 +25,8 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 
 1. Initialize Supervisor schema:
 
->     cd db
->     cd schema
+>     cd db/schema
 >     sh setup.sh
->     cd ..
 
 1. Create log folder:
 
