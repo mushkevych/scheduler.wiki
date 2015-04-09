@@ -27,10 +27,11 @@ Each of referenced processes must be declared in the context.py as in the follow
         sink=COLLECTION_SITE_HOURLY,
         state_machine_name=STATE_MACHINE_CONTINUOUS,
         blocking_type=BLOCKING_NORMAL,
-        trigger_frequency='every 600')
+        trigger_frequency='every 600',
+        present_on_boxes=['dev.*'])
 
 
-Above block will start a Scheduler thread that wakes at the **trigger_frequency**. In presented case, we have SiteHourlyAggregator being triggered every 600 secs (10 min) to sum-up all information for given hourly timeperiod. 
+Above block will start a Scheduler thread that wakes at the **trigger_frequency**. In presented case, we have SiteHourlyAggregator being triggered every 600 secs (10 min) to sum-up all information for given hourly timeperiod. Supervisor will manage SiteHourlyAggregator on any box with BOX_ID starting with "dev".
 
 As soon as Scheduler thread, associated with SiteHourlyAggregator, wakes up - it identifies most current timeperiod for this process (i.e. most recent that has not been yet finalized), computes its LOWER and UPPER boundaries (in terms of object in the source table) and either:
 
