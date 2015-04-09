@@ -11,8 +11,6 @@ At this point, newly created Supervisor daemon performs two actions:
     {"process_name" : "SiteMonthlyAggregator", "is_on" : true, "box_id" : "DEV" }
     {"process_name" : "SiteHourlyAggregator", "is_on" : true, "box_id" : "DEV" }
     {"process_name" : "ClientDailyAggregator", "is_on" : true, "box_id" : "DEV" }
-    {"process_name" : "AlertDailyWorker", "is_on" : true, "box_id" : "DEV" }
-    {"process_name" : "SiteDailyAggregator", "is_on" : true, "box_id" : "DEV" }
 
 After initialization, Supervisor starts all relevant Python processes. For this, it reads process name and retrieves its fully qualified classname starter from **context.py**.
 For instance: `workers.site_daily_aggregator.SiteDailyAggregator.start` for **SiteDailyAggregator**
