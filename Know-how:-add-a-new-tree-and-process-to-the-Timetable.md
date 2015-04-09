@@ -11,7 +11,8 @@ process_context = {
         time_qualifier=QUALIFIER_DAILY,
         state_machine_name=STATE_MACHINE_CONTINUOUS,
         blocking_type=BLOCKING_NORMAL,
-        trigger_frequency='every 60'),
+        trigger_frequency='every 60',
+        present_on_boxes=['dev.*']),
     ...
 }
 ```
@@ -39,16 +40,5 @@ timetable_context = {
 }
 ```
 
-4. Edit db/schema/mongodb_supervisor_schema.js to include PROCESS_ALPHA in a list of processes managed by Synergy Supervisor:  
-```
-db.box_configuration.insert({'box_id': 'DEV', list' : {
-         ...
-         'ProcessAlpha' : {'state' : 'state_on', 'pid' : null},
-         ...
-}})
-```
-
-5. Run `sh setup.sh` to update mongodb with the Supervisor schema changes:
-
-6. Start the Scheduler, as advices in 
+4. Start the Scheduler, as advices in 
 [Go to](wiki/Installation)
