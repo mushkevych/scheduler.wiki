@@ -1,9 +1,8 @@
 New tree/set of processes can be added to the Synergy Scheduler in next steps:
 
 1. Define a process in the **context.py**. Let us call it **PROCESS_ALPHA**
-
-```
-process_context = {
+    ```
+    process_context = {
     ...
     PROCESS_ALPHA: _process_context_entry(
         process_name=PROCESS_ALPHA,
@@ -15,22 +14,20 @@ process_context = {
         trigger_frequency='every 60',
         present_on_boxes=['dev.*']),
     ...
-}
-```
+    }
+    ```
 
 2. Define constants in **constants.py**:
-
-```
-PROCESS_ALPHA = 'ProcessAlpha'
-TOKEN_ALPHA = 'alpha'
-TREE_ALPHA = 'tree_alpha'
-```
+    ```
+    PROCESS_ALPHA = 'ProcessAlpha'
+    TOKEN_ALPHA = 'alpha'
+    TREE_ALPHA = 'tree_alpha'
+    ```
 
 3. Declare a governing tree. Let us call it **TREE_ALPHA** and assume that it will enclose PROCESS_ALPHA only.  
 Should TREE_ALPHA has any dependencies on other trees, list them by tree name in **dependent_on** field:  
-
-```
-timetable_context = {
+    ```
+    timetable_context = {
     ...
     TREE_ALPHA: _timetable_context_entry(
         tree_name=TREE_ALPHA,
@@ -39,8 +36,8 @@ timetable_context = {
         mx_name=TOKEN_APHA,
         mx_page=MX_PAGE_TRAFFIC)
     ...
-}
-```
+    }
+    ```
 
 4. Start the Scheduler, as advices in 
 [Go to](wiki/Installation)
