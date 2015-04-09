@@ -24,12 +24,11 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 `python launch.py db --flush`
 
 1. Initialize Supervisor schema:
-`python launch.py super --init
+`python launch.py super --init`
 
 1. Create log folder:
-
->     sudo mkdir /mnt/logs/synergy-scheduler
->     sudo chmod 777 /mnt/logs/synergy-scheduler
+    >     sudo mkdir /mnt/logs/synergy-scheduler
+    >     sudo chmod 777 /mnt/logs/synergy-scheduler
 
 1. Start the whole system:
 `python launch.py start Supervisor`
