@@ -1,6 +1,7 @@
 New tree/set of processes can be added to the Synergy Scheduler in next steps:
 
 1. Define a process in the **context.py**. Let us call it **PROCESS_ALPHA**
+
 ```
 process_context = {
     ...
@@ -18,6 +19,7 @@ process_context = {
 ```
 
 2. Define constants in **constants.py**:
+
 ```
 PROCESS_ALPHA = 'ProcessAlpha'
 TOKEN_ALPHA = 'alpha'
