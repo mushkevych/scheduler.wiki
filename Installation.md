@@ -24,9 +24,7 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 `python launch.py db --flush`
 
 1. Initialize Supervisor schema:
-
->     cd db/schema
->     sh setup.sh
+`python launch.py super --init
 
 1. Create log folder:
 
