@@ -23,6 +23,9 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 1. Initialize Scheduler DB:
 `python launch.py db --flush`
 
+1. Mark current machine with BOX_ID (here as "dev"):
+`python launch.py super --boxid dev`
+
 1. Initialize Supervisor schema:
 `python launch.py super --init`
 
