@@ -1,20 +1,29 @@
 Synergy Scheduler is written in Python and uses virtual environment for managing its interpreter and dependencies.
 
 OS-level dependencies:
->     apt-get install python-setuptools python-dev build-essential checkinstall
+>     sudo apt-get install python-setuptools python-dev build-essential checkinstall
 
 Synergy Scheduler level dependencies:
 
-1. Install MongoDB, where Scheduler holds of the system-level information.  
-Refer to [this page](http://docs.mongodb.org/manual/administration/install-on-linux/)
+1. Install and start MongoDB, where Scheduler holds of the system-level information  
+>     sudo apt-get install mongodb
+>     mongod
 
-1. Install RabbitMQ that is used by Scheduler as a communication bus between its components.  
-Refer to [this page](http://www.rabbitmq.com/download.html)
+1. Install and start RabbitMQ used by Scheduler as a communication bus between its components  
+>     sudo apt-get install rabbitmq-server
+>     # rabbitmq should be started automatically by the package 
+>     # validate the status by:
+>     sudo rabbitmqctl status
+
 
 1. Checkout project from git to **directory**
 
 1. Go to **directory** and invoke installation:
 `python launch.py install`
+
+1. Create log folder:
+>     sudo mkdir /mnt/logs/synergy-scheduler  
+>     sudo chmod 777 /mnt/logs/synergy-scheduler  
 
 1. Verify installation, by running:
 `python launch.py test`
@@ -23,14 +32,10 @@ Refer to [this page](http://www.rabbitmq.com/download.html)
 `python launch.py db --flush`
 
 1. Mark current machine with BOX_ID (here as **dev**):  
-`python launch.py super --boxid dev`
+`sudo python launch.py super --boxid dev`
 
 1. Initialize Supervisor DB:
 `python launch.py super --init`
-
-1. Create log folder:
->     sudo mkdir /mnt/logs/synergy-scheduler  
->     sudo chmod 777 /mnt/logs/synergy-scheduler  
 
 1. Start the whole system:
 `python launch.py start Supervisor`
