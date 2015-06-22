@@ -26,7 +26,7 @@ Scheduler Managed Entries tab
 Scheduler Freerun Entries tab  
 ![Scheduler Freerun Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/ss_freerun_entries.png)
 
-Business view: linear tree (filtering demonstrated)  
+Business view: linear tree    
 ![Business view: linear tree](https://github.com/mushkevych/wiki_media/raw/master/ss_two_level_tree.png)
 
 Business view: multi-level tree  
