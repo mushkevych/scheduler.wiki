@@ -1,11 +1,11 @@
 Scheduler MX is a management Web UI extension for Synergy Scheduler.
 There are 5 **types** of tabs in the MX: 
 
+* **job dashboard** allows to get summary for all jobs for a today/this week/last 30 days
+* **freerun dashboard** allows to get summary for all freerun tasks triggered today/this week/last 30 days
 * **scheduler managed entries** tab representing registered managed processes and details of their setup
 * **scheduler freerun entries** tab representing freerun triggers and details of their setup
-* business logic views - tab allows to browse timetable tree for process or set of processes (for instance: traffic or financial timeperiods)
-* **processing statements** tab allows to get slice of all jobs for a given timeperiod or wild-card
-* **timetable details** tab represents timetable trees known to the system and dependencies between them
+* **business logic views** - tab allows to browse timetable tree for process or set of processes (for instance: traffic or financial timeperiods)
 
 Additional features:
 
@@ -17,27 +17,23 @@ Additional features:
 * Request job for a particular timeperiod to be Reprocessed. All dependant jobs/timeperiods in this and other trees will be marked for re-processing  
 
 Screenshots:
+Job Dashboard  
+![Job Dashboard screenshot](https://github.com/mushkevych/wiki_media/raw/master/ss_dashboard_jobs.png)
+
 Scheduler Managed Entries tab  
-![Scheduler Managed Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/scheduler-1.png)
+![Scheduler Managed Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/ss_managed_entries.png)
 
 Scheduler Freerun Entries tab  
-![Scheduler Freerun Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/scheduler-2.png)
+![Scheduler Freerun Entries screenshot](https://github.com/mushkevych/wiki_media/raw/master/ss_freerun_entries.png)
 
 Business view: linear tree (filtering demonstrated)  
-![Business view: linear tree](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3l.png)
+![Business view: linear tree](https://github.com/mushkevych/wiki_media/raw/master/ss_two_level_tree.png)
 
 Business view: multi-level tree  
-![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/scheduler-3m.png)
+![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/ss_four_level_tree.png)
 
 Log Viewer  
-![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4a.png)  
-![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-4b.png)  
+![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_log_viewer.png)  
 
 Unit Of Work Viewer  
-![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/scheduler-5.png)
-
-Processing Statements  
-![Processing Statements](https://github.com/mushkevych/wiki_media/raw/master/scheduler-6.png)
-
-Timetable Details  
-![Timetable Details](https://github.com/mushkevych/wiki_media/raw/master/scheduler-7.png)
+![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_uow_viewer.png)
