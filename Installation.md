@@ -1,7 +1,7 @@
 Synergy Scheduler is written in Python and uses virtual environment for managing its interpreter and dependencies.
 
 OS-level dependencies:
->     get install python-setuptools python-dev build-essential checkinstall
+>     apt-get install python-setuptools python-dev build-essential checkinstall
 
 Synergy Scheduler level dependencies:
 
