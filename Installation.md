@@ -29,7 +29,7 @@ Synergy Scheduler level dependencies:
 `python launch.py test`
 
 1. Initialize Scheduler DB:
-`python launch.py db --flush`
+`python launch.py db --reset`
 
 1. Mark current machine with BOX_ID (here as **dev**):  
 `sudo python launch.py super --boxid dev`
