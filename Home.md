@@ -6,11 +6,11 @@
 [Go to](wiki/Installation)
 1. Concepts and terminology
 [Go to](wiki/Concept)
-1. State Machine Diagram: continuous
+1. State Machine Diagram: recomputing
 [Go to](wiki/State-Machine-Diagram:-continuous)
-1. State Machine Diagram: discrete
+1. State Machine Diagram: continuous
 [Go to](wiki/State-Machine-Diagram:-discrete)
-1. State Machine Diagram: simplified discrete
+1. State Machine Diagram: discrete
 [Go to](wiki/State-Machine-Diagram:-simplified-discrete)
 1. State Machine Diagram: freerun
 [Go to](wiki/State-Machine-Diagram:-freerun)
