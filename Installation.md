@@ -35,7 +35,7 @@ Synergy Scheduler level dependencies:
 `sudo python launch.py super --boxid dev`
 
 1. Initialize Supervisor DB:
-`python launch.py super --init`
+`python launch.py super --reset`
 
 1. Start the whole system:
 `python launch.py start Supervisor`
