@@ -30,6 +30,9 @@ Business view: linear tree
 ![Business view: linear tree](https://github.com/mushkevych/wiki_media/raw/master/ss_two_level_tree.png)
 
 Business view: multi-level tree  
+![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/ss_three_level_tree.png)
+
+Business view: multi-level tree  
 ![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/ss_four_level_tree.png)
 
 Log Viewer  
