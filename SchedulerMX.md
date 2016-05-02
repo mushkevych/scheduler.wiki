@@ -35,8 +35,11 @@ Business view: multi-level tree
 Business view: multi-level tree  
 ![Business view: multi-level tree](https://github.com/mushkevych/wiki_media/raw/master/ss_four_level_tree.png)
 
-Log Viewer  
-![Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_log_viewer.png)  
+Event Log Viewer: timeline of event for given job  
+![Event Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_event_log_viewer.png)  
 
 Unit Of Work Viewer  
 ![Unit Of Work Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_uow_viewer.png)
+
+UOW Log Viewer: actual worker output  
+![UOW Log Viewer](https://github.com/mushkevych/wiki_media/raw/master/ss_uow_log_viewer.png)
