@@ -14,6 +14,8 @@ Synergy Scheduler level dependencies:
 >     # rabbitmq should be started automatically by the package 
 >     # validate the status by:
 >     sudo rabbitmqctl status
+>     # enable rabbit mq web console
+>     sudo rabbitmq-plugins enable rabbitmq_management
 
 
 1. Checkout project from git to **directory**
