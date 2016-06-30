@@ -22,7 +22,7 @@ Synergy Scheduler level dependencies:
 `python launch.py install`
 
 1. Create log folder:
->     sudo mkdir /mnt/logs/synergy-scheduler  
+>     sudo mkdir -p /mnt/logs/synergy-scheduler  
 >     sudo chmod 777 /mnt/logs/synergy-scheduler  
 
 1. Verify installation, by running:
