@@ -11,5 +11,5 @@ After crossing the life support time frame, Scheduler switches timeperiod state 
 **Any dependent timeperiods will be marked as STATE_SKIPPED too.**
 * In case a user requests to skip the timeperiod over UI, Scheduler moves timeperiod's state to STATE_SKIPPED.
 
-Continuous state machine diagram
+recomputing state machine diagram
 ![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/sm_continuous_states-v2.png)
