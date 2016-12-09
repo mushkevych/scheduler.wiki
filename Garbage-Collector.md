@@ -6,7 +6,7 @@ Selects all units of work satisfying next criteria and re-triggers them:
 * Unit of work must belong to a process that is both registered in the **ProcessContext** and marked as **active**
 * Unit of work must **not** belong to free-run process
 
-During re-triggering, Garbage Collector is performing following actions:
+Selected unit_of_work are placed into a queue, where they spend 15 minutes, unless manually re-triggering from MX UI. During re-triggering, Garbage Collector performs following actions:
 
 * Changes unit_of_work state to STATE_REQUESTED
 * Increments number_of_retries by one
