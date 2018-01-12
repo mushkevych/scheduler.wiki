@@ -7,7 +7,7 @@ Synergy Scheduler level dependencies:
 
 1. Install and start RabbitMQ used by Scheduler as a communication bus between its components  
 (more details at [docker.com](https://hub.docker.com/_/rabbitmq/))  
->     docker run -d --hostname syn-rabbit --name syn-rabbit rabbitmq:3
+>     docker run -d --hostname syn-rabbit --name syn-rabbit -p 5672:5672 rabbitmq:3
 >     docker run -d --hostname syn-rabbit --name syn-rabbit-mgr -p 15672:15672 rabbitmq:3-management
 
 1. Install and start MongoDB, where Scheduler stores its information  
