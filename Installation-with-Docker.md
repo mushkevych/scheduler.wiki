@@ -1,7 +1,7 @@
 Synergy Scheduler supports Docker deployments.
 
 OS-level dependencies:
->     sudo apt install docker
+>     sudo apt install docker  
 
 Synergy Scheduler level dependencies:
 
@@ -19,5 +19,5 @@ Synergy Scheduler level dependencies:
 >     docker run -d --name syn-mongo -v /data/db/:/data/db -p 27017:27017 mongo --storageEngine wiredTiger
 
 1. Pull and start Synergy Scheduler  
->     docker pull mushkevych/synergy-scheduler
+>     docker pull mushkevych/scheduler
 >     docker run -d --name syn-scheduler -p 5000:5000 synergy-scheduler
