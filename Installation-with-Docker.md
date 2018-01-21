@@ -11,10 +11,13 @@ Synergy Scheduler level dependencies:
 >     docker run -d --hostname syn-rabbit --name syn-rabbit -p 5672:5672 rabbitmq:3
 >     docker run -d --hostname syn-rabbit --name syn-rabbit-mgr -p 15672:15672 rabbitmq:3-management
 >     wget http://127.0.0.1:15672/cli/rabbitmqadmin -O /tmp/rabbitmqadmin
->     python3 /tmp/rabbitmqadmin declare vhost name=/unit_test
 >     python3 /tmp/rabbitmqadmin declare exchange name=ex_utils type=direct
 >     python3 /tmp/rabbitmqadmin declare exchange name=ex_managed_worker type=direct
 >     python3 /tmp/rabbitmqadmin declare exchange name=ex_freerun_worker type=direct
+>     python3 /tmp/rabbitmqadmin declare vhost name=/unit_test
+>     python3 /tmp/rabbitmqadmin declare exchange --vhost=/unit_test name=ex_utils type=direct
+>     python3 /tmp/rabbitmqadmin declare exchange --vhost=/unit_test name=ex_managed_worker type=direct
+>     python3 /tmp/rabbitmqadmin declare exchange --vhost=/unit_test name=ex_freerun_worker type=direct
 
 1. Pull and start MongoDB Container for Scheduler persistence  
 `/data/db/` on the host environment is used by the MongoDB to store data  
