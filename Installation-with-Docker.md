@@ -28,4 +28,4 @@ Synergy Scheduler level dependencies:
 >     docker run -d --name syn-scheduler -p 5000:5000 synergy-scheduler
 
 To run MongoDB shell:
->    docker run -it --link syn-mongo:mongo --rm mongo:3 sh -c 'exec mongo'
+>    docker run -it --link syn-mongo:mongo --rm mongo:3 sh -c 'exec mongo "$MONGO_PORT_27017_TCP_ADDR:$MONGO_PORT_27017_TCP_PORT"'
