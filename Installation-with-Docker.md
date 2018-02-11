@@ -12,7 +12,7 @@ Synergy Scheduler level dependencies:
 (more details at [docker.com](https://hub.docker.com/_/rabbitmq/))  
 >     docker pull rabbitmq:3
 >     docker run -d --hostname syn-rabbit --name syn-rabbit --net syn-network -p 5672:5672 rabbitmq:3
->     docker run -d --hostname syn-rabbit --name syn-rabbit-mgr -p 15672:15672 rabbitmq:3-management
+>     docker run -d --hostname syn-rabbit --name syn-rabbit-mgr --net syn-network -p 15672:15672 rabbitmq:3-management
 >     wget http://127.0.0.1:15672/cli/rabbitmqadmin -O /tmp/rabbitmqadmin
 >     python3 /tmp/rabbitmqadmin declare exchange name=ex_utils type=direct
 >     python3 /tmp/rabbitmqadmin declare exchange name=ex_managed_worker type=direct
