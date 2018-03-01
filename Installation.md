@@ -8,10 +8,10 @@ OS-level dependencies:
 
 Synergy Scheduler level dependencies:
 
-1. Install and start MongoDB, where Scheduler holds of the system-level information  
+1. Start MongoDB container:
     >  docker run -d --name syn-mongodb -p 27017:27017 mongo:3
 
-1. Install and start RabbitMQ used by Scheduler as a communication bus between its components  
+1. Start RabbitMQ container:
     >  docker run -d --hostname syn-rabbitmq --name syn-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
 1. Checkout project from git to **directory**
@@ -20,8 +20,8 @@ Synergy Scheduler level dependencies:
 `python launch.py install`
 
 1. Create log folder:
-    >  sudo mkdir -p /mnt/logs/synergy-scheduler  
-    >  sudo chmod 777 /mnt/logs/synergy-scheduler  
+    >  sudo mkdir -p /var/log/synergy-scheduler  
+    >  sudo chmod 777 /var/log/synergy-scheduler  
 
 1. Verify installation, by running:
 `python launch.py test`
@@ -41,7 +41,7 @@ Synergy Scheduler level dependencies:
 1. Check number of started processes:
 `ps aux | grep Synergy` 
 
-1. Monitor the logs in /mnt/logs/synergy-scheduler for errors and navigate to: [localhost:5000](http://localhost:5000) for Scheduler MX page.
+1. Monitor the logs in /var/log/synergy-scheduler for errors and navigate to: [localhost:5000](http://localhost:5000) for Scheduler MX page.
 
 1. You can kill all of the spawn processes by:  
 `ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`  
