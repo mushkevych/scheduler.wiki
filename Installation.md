@@ -1,22 +1,18 @@
+#### Scheduler production installation is based on Docker and described in details at [scheduler-distro wiki](https://github.com/mushkevych/scheduler-distro/wiki).
+
+#### Instructions below cover installation of the Synergy Scheduler development environment.  
 Synergy Scheduler is written in Python and uses virtual environment for managing its interpreter and dependencies.
 
 OS-level dependencies:
->     sudo apt-get install python-setuptools python-dev build-essential checkinstall
+>     sudo apt-get install python-setuptools python-dev build-essential checkinstall docker
 
 Synergy Scheduler level dependencies:
 
 1. Install and start MongoDB, where Scheduler holds of the system-level information  
->     sudo apt-get install mongodb
->     mongod
+    >  docker run -d --name syn-mongodb -p 27017:27017 mongo:3
 
 1. Install and start RabbitMQ used by Scheduler as a communication bus between its components  
->     sudo apt-get install rabbitmq-server
->     # rabbitmq should be started automatically by the package 
->     # validate the status by:
->     sudo rabbitmqctl status
->     # enable rabbit mq web console
->     sudo rabbitmq-plugins enable rabbitmq_management
-
+    >  docker run -d --hostname syn-rabbitmq --name syn-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 
 1. Checkout project from git to **directory**
 
@@ -24,8 +20,8 @@ Synergy Scheduler level dependencies:
 `python launch.py install`
 
 1. Create log folder:
->     sudo mkdir -p /mnt/logs/synergy-scheduler  
->     sudo chmod 777 /mnt/logs/synergy-scheduler  
+    >  sudo mkdir -p /mnt/logs/synergy-scheduler  
+    >  sudo chmod 777 /mnt/logs/synergy-scheduler  
 
 1. Verify installation, by running:
 `python launch.py test`
