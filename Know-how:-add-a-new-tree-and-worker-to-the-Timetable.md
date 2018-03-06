@@ -1,7 +1,7 @@
 New tree&set of workers can be added to the Synergy Scheduler in next steps:
 
 1. Define a Worker in the **context.py**. Let us call it **PROCESS_ALPHA**
-    ```
+    ```python
     process_context = {
     ...
     PROCESS_ALPHA: _process_context_entry(
@@ -18,7 +18,7 @@ New tree&set of workers can be added to the Synergy Scheduler in next steps:
     ```
 
 2. Define constants in **constants.py**:
-    ```
+    ```python
     PROCESS_ALPHA = 'ProcessAlpha'
     TOKEN_ALPHA = 'alpha'
     TREE_ALPHA = 'tree_alpha'
@@ -26,7 +26,7 @@ New tree&set of workers can be added to the Synergy Scheduler in next steps:
 
 3. Declare a governing tree. Let us call it **TREE_ALPHA** and assume that it will enclose PROCESS_ALPHA only.  
 Should TREE_ALPHA has any dependencies on other trees, list them by tree name in **dependent_on** field:  
-    ```
+    ```python
     timetable_context = {
     ...
     TREE_ALPHA: _timetable_context_entry(
@@ -39,5 +39,5 @@ Should TREE_ALPHA has any dependencies on other trees, list them by tree name in
     }
     ```
 
-4. Start the Scheduler, as advices in 
+4. Start the Scheduler, as advised in 
 [Go to](wiki/Installation)
