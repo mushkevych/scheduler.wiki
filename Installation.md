@@ -1,6 +1,6 @@
 #### Scheduler production installation is based on Docker and described in details at [scheduler-distro wiki](https://github.com/mushkevych/scheduler-distro/wiki).
 
-#### Instructions below cover installation of the Synergy Scheduler development environment.  
+#### Instructions below cover installation of the Synergy Scheduler in development environment.  
 Synergy Scheduler is written in Python and uses virtual environment for managing its interpreter and dependencies.
 
 OS-level dependencies:
