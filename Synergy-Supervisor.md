@@ -1,21 +1,23 @@
-Synergy Supervisor is a Python daemon that starts, monitors, restarts and if necessary kills other Python processes.
+Synergy Supervisor is a Python daemon that starts, monitors, restarts and if necessary kills Workers.
 
 Supervisor is started from launch.py script by:
 `python launch.py start Supervisor`
 
 At this point, newly created Supervisor daemon performs two actions:
 
-* Navigates to **/etc/synergy.conf** (property defined by **config_file** setting) and reads **box_id** from there  
-* Scans **box_configuration** collection from the MongoDB for all process entries that should be running on the given box_id. For instance:
+* Navigate to **/etc/synergy.conf** (property defined by **config_file** setting) and read **box_id** from there  
+* Scan **box_configuration** collection from the MongoDB for all process entries that should be running on the given **box_id**. For instance:
 
+    ```JavaScript
     {"process_name" : "SiteMonthlyAggregator", "is_on" : true, "box_id" : "DEV" }
     {"process_name" : "SiteHourlyAggregator", "is_on" : true, "box_id" : "DEV" }
     {"process_name" : "ClientDailyAggregator", "is_on" : true, "box_id" : "DEV" }
+    ```
 
-After initialization, Supervisor starts all relevant Python processes. For this, it reads process name and retrieves its fully qualified classname starter from **context.py**.
+After initialization, Supervisor starts all relevant Workers. For this, it reads process name and retrieves its fully qualified classname starter from **context.py**.
 For instance: `workers.site_daily_aggregator.SiteDailyAggregator.start` for **SiteDailyAggregator**
 
-As soon as the process is started, Supervisor updates MongoDB entry with Process ID (pid). By doing so Supervisor could itself be restarted multiple times without interrupting work of the existing synergy processes or spawning another copy of such processes, and to relay and continue work of its predecessor. 
+As soon as the process is started, Supervisor updates MongoDB entry with Process ID (pid). By doing so Supervisor could itself be restarted multiple times without interrupting the running workers or spawning another copy of such processes, while continuing work of preceding Supervisor. 
 
 Every 5 seconds Supervisor checks processes by their pid, and performs one of:
 
