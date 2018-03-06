@@ -1,7 +1,7 @@
 Synergy Scheduler supervises execution of multiple processes and their jobs. 
 
 ### Process
-**Process** is any system process (for example: Python process, Hadoop map-reduce job, etc) meant to convert or aggregate raw data into formatted.  
+**Process** or **Worker** is any system process (for example: Python process, Hadoop map-reduce job, etc) meant to convert or aggregate raw data into formatted.  
 
 There are two types of processes:
 * cron-like jobs govern by timer. They are known to the system as **free-run**  
@@ -28,6 +28,9 @@ For instance a timeperiod **2014011501** stands for 1 hour slice from 01:00 (inc
 ### Job
 **Job** is a link between process and the timeperiod and adds tracking.  
 For instance, for some given process **site_statistics** and a timeperiod **2014011501**, the **job** is responsible for tracking state of data conversion from 1-hour slice into site statistics.  
+
+### Task
+**Task** or **unit_of_work** or **UOW** is an attempt to perform a Job.
 
 ### Time qualifier
 Time qualifier is a class of a timeperiod. Its possible values are:
