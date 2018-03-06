@@ -1,6 +1,6 @@
-New tree/set of processes can be added to the Synergy Scheduler in next steps:
+New tree&set of workers can be added to the Synergy Scheduler in next steps:
 
-1. Define a process in the **context.py**. Let us call it **PROCESS_ALPHA**
+1. Define a Worker in the **context.py**. Let us call it **PROCESS_ALPHA**
     ```
     process_context = {
     ...
