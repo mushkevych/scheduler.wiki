@@ -11,8 +11,9 @@ Additional features:
 
 * Activate/Deactivate a Trigger for a particular process
 * Change Trigger Interval for a particular process
-* View Log - last 32 Synergy Scheduler log entries per process are persistent and available via UI
+* View Timeline - last 128 Job events are persisted and available via UI
 * View related unit_of_work - allows to peek behind the scenes and check system-level information
+* View unit_of_work Log - if activated, allow to access the UOW output via UI
 * Request job for a particular timeperiod to be Skipped
 * Request job for a particular timeperiod to be Reprocessed. All dependant jobs/timeperiods in this and other trees will be marked for re-processing  
 
