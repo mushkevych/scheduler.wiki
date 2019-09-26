@@ -17,10 +17,10 @@ Synergy Scheduler level dependencies:
 1. Clone scheduler project into a **directory**; `cd` into it
 
 1. Configure MQ:  
-`./scripts/rabbitmq_config.sh`  
+    `set RABBITMQ_HOST="127.0.0.1"; ./scripts/rabbitmq_config.sh`  
 
 1. Invoke installation:
-`python launch.py install`
+    `python launch.py install`
 
 1. Create log folder:
     ```
@@ -29,26 +29,26 @@ Synergy Scheduler level dependencies:
     ```
 
 1. Verify installation, by running:
-`python launch.py test`
+    `python launch.py test`
 
 1. Initialize Scheduler DB:
-`python launch.py db --reset`
+    `python launch.py db --reset`
 
 1. Mark current machine with BOX_ID (here as **dev**):  
-`sudo python launch.py super --boxid dev`
+    `sudo python launch.py super --boxid dev`
 
 1. Initialize Supervisor DB:
-`python launch.py super --reset`
+    `python launch.py super --reset`
 
 1. Start the whole system:
-`python launch.py start Supervisor`
+    `python launch.py start Supervisor`
 
 1. Check number of started processes:
-`ps aux | grep Synergy` 
+    `ps aux | grep Synergy` 
 
 1. Monitor the logs in /var/log/synergy-scheduler for errors and navigate to: [localhost:5000](http://localhost:5000) for Scheduler MX page.
 
 1. You can kill all spawn processes with:  
-`ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`  
+    `ps aux | grep Synergy | grep -v grep | awk '{print$2}' | xargs kill`  
 or by executing shell script:  
-`sh scripts/kill_all.sh` 
+    `sh scripts/kill_all.sh` 
