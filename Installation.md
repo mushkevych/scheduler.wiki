@@ -17,7 +17,7 @@ Synergy Scheduler level dependencies:
 1. Clone scheduler project into a **directory**; `cd` into it
 
 1. Configure MQ:  
-    `set RABBITMQ_HOST="127.0.0.1"; ./scripts/rabbitmq_config.sh`  
+    `RABBITMQ_HOST="127.0.0.1" ./scripts/rabbitmq_config.sh`  
 
 1. Invoke installation:
     `python launch.py install`
