@@ -1,17 +1,17 @@
 Synergy Scheduler supervises execution of multiple processes and their jobs. 
 
 ### Process
-**Process** or **Worker** is any system process (for example: Python process, Hadoop map-reduce job, etc) meant to convert or aggregate raw data into formatted.  
+**Process** or **Worker** is any system process (for example: Python process, Hadoop map-reduce job, etc) meant to process or aggregate raw data.  
 
 There are two types of processes:
-* cron-like jobs govern by timer. They are known to the system as **free-run**  
+* cron-like jobs governed by a timer. They are known to the system as **free-run**  
 * **managed** jobs that are govern by state machine. Such jobs could have multiple dependencies on other jobs  
 
 Managed processes have following features:
 * They chose state machine to govern their execution
 * They could have dependencies or serve as a dependency-provider for other processes  
-i.e. you can instruct the Scheduler: `wait for Process A to succeed on timeperiod T before running Process B on T` 
-* Garbage Collector provides fail-over mechanism for failed and abandoned unit_of_work
+i.e. you can instruct the Scheduler: `wait for Process A to succeed on timeperiod T before running Process B on timeperiod T` 
+* Garbage Collector provides fail-over mechanism for failed or abandoned **unit_of_work**
 * Each process has a comprehensive history of its runs and state transfers
 
 Free-run process have following features:
@@ -19,15 +19,15 @@ Free-run process have following features:
 * Protection from overloading the target worker by tracking the status of the task execution: should the worker be busy with the ongoing task when the next trigger occurs - Scheduler will send a remainder, rather than newly created task  
 * No dependencies on other processes, and could not serve as a dependency themselves
 * No re-triggering of invalid/abandoned unit_of_work  
-i.e. Garbage Collector will skip all unit_of_work that belongs to free-run process
+i.e. Garbage Collector will skip all unit_of_work that belongs to a free-run process
 
 ### Timeperiod
 **Timeperiod** represents a time window (or slice). It is encoded in format: YYYYMMDDHH.  
 For instance a timeperiod **2014011501** stands for 1 hour slice from 01:00 (inclusive) to 02:00 (exclusive) of 15 of January 2014.  
 
 ### Job
-**Job** is a link between process and the timeperiod and adds tracking.  
-For instance, for some given process **site_statistics** and a timeperiod **2014011501**, the **job** is responsible for tracking state of data conversion from 1-hour slice into site statistics.  
+**Job** is a link between the process, the timeperiod and the state.  
+For instance, for some given process **site_statistics** and a timeperiod **2014011501**, the **job** is responsible for tracking state of 1-hou slice of raw data processing into site statistics. State can be: STATE_PROCESSED, STATE_REQUESTED, etc.  
 
 ### Task
 **Task** or **unit_of_work** or **UOW** is an attempt to perform a Job.
@@ -40,7 +40,7 @@ Time qualifier is a class of a timeperiod. Its possible values are:
 * monthly
 * yearly
 
-For illustration purposes, let's assume that the Synergy Scheduler supervises a system that gathers and processes user's behaviour on a web site. In this context:
+For illustration purposes, let's assume that the Synergy Scheduler supervises a system that gathers and processes user's behavior on a web site. In this context:
 
 * An hourly timeperiod represents data gathered within one hour, such that period from 10:00:00 of 1 of Jan 2011 till 10:59:59 of 1 of Jan 2011 represents one **hourly period**.  
 Notation of this timeperiod is: **2011010110**  
@@ -61,11 +61,11 @@ For example: since **daily period** nests 24 **hourly periods** we need all of t
 
 Trees can have following number of levels:
 
-* 4-level tree, hosts yearly, monthly, daily and hourly timeperiods  
-* 3-level tree, hosts yearly, monthly and daily timeperiods  
-* 2-level tree, hosts timeperiods (either hourly, daily or monthly) and virtual "root" level to maintain tree-like structure  
+* 4-level tree hosts `{yearly <- monthly <- daily <- hourly}` timeperiods  
+* 3-level tree hosts `{yearly <- monthly <- daily}` or `{monthly <- daily <- hourly}` timeperiods  
+* 2-level tree hosts virtual "root" level to maintain tree-like structure for either hourly, daily or monthly: `{root <- monthly}` or `{root <- daily}` or `{root <- hourly}`  
 
-Trees above underline downwards dependency: yearly periods depend on monthly; monthly depends on daily; daily depends on hourly.  
+Trees are characterized by downward dependency: yearly periods depend on monthly; monthly depends on daily; daily depends on hourly.  
 
 #### Trees & Processes
 Each level in the tree is managed by a designated process. 
