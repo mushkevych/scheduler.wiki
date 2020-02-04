@@ -27,7 +27,8 @@ For instance a timeperiod **2014011501** stands for 1 hour slice from 01:00 (inc
 
 ### Job
 **Job** is a link between the process, the timeperiod and the state.  
-For instance, for some given process **site_statistics** and a timeperiod **2014011501**, the **job** is responsible for tracking state of 1-hou slice of raw data processing into site statistics. State can be: STATE_PROCESSED, STATE_REQUESTED, etc.  
+For instance, for some given process **site_statistics** and a timeperiod **2014011501**, the **job** is responsible for tracking state of 1-hou slice of raw data processing into site statistics.  
+Examples of job states: STATE_PROCESSED, STATE_REQUESTED, etc.  
 
 ### Task
 **Task** or **unit_of_work** or **UOW** is an attempt to perform a Job.
