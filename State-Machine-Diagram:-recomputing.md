@@ -11,5 +11,7 @@ After crossing the life support time frame, Scheduler switches timeperiod state 
 **Any dependent timeperiods will be marked as STATE_SKIPPED too.**
 * In case a user requests to skip the timeperiod over UI, Scheduler moves timeperiod's state to STATE_SKIPPED.
 
+**recomputing state machine** takes its name from exposing functions to compute UPPER boundary of the processing slide. For instance - if events are flowing into a DB table and we need to provide LOWER and UPPER boundaries to the worker.
+
 recomputing state machine diagram
-![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/sm_continuous_states-v2.png)
+![Timeperiod state diagram](https://github.com/mushkevych/wiki_media/raw/master/sm_dicrete_states-v2.png)
