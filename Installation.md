@@ -9,7 +9,7 @@ OS-level dependencies:
 Synergy Scheduler level dependencies:
 
 1. Start MongoDB container:
-    `docker run -d --name syn-mongodb -p 27017:27017 mongo:3`
+    `docker run -d --name syn-mongodb -p 27017:27017 mongo:4`
 
 1. Start RabbitMQ container:  
     `docker run -d --hostname syn-rabbitmq --name syn-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management`
